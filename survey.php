@@ -93,8 +93,8 @@ img {
 <body>
 <main>
 <h1>Anonymous survey related to vegetarianism - Anonimna anketa o vegetarijanstvu</h1>
-<header>This is an anonymous survey about the opinions of vegetarians and non-vegetarians on various topics. Please respond either in English or Croatian.<br/>
-Ovo je anonimna anketa o razmišljanjima vegetarijanaca i njihovih protivnika o raznim stvarima. Molim Vas da odgovorite ili na hrvatskom jeziku ili na engleskom jeziku.
+<header>This is an anonymous survey about the opinions of vegetarians and non-vegetarians on various topics. Please respond either in English or Croatian. And, please, do not enter any kind of information that could be used to personally identify you!<br/>
+Ovo je anonimna anketa o razmišljanjima vegetarijanaca i njihovih protivnika o raznim stvarima. Molim Vas da odgovorite ili na hrvatskom jeziku ili na engleskom jeziku. I, molim Vas, nemojte umetati nikakve informacije po kojima bismo vas mogli osobno identificirati!
 <?php if ($_SERVER['REQUEST_METHOD'] === 'POST'): ?>
 <br/>
 <strong>Ovo su očekivani odgovori./Those are the expected answers.</strong>

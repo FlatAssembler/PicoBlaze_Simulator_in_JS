@@ -93,8 +93,8 @@ img {
 <body>
 <main>
 <h1>Anonymous survey related to superbacteria - Anonimna anketa o superbakterijama</h1>
-<header>In the debates about public health, especially in anarchist cirlces, you often hear the claim that lab-grown meat will soon mitigate the problem of superbacteria. My hypothesis is that certain misconceptions about bacteriology and modern agriculture lead people to think that, and I will test that hypothesis with this survey. Please respond either in English or Croatian.<br/>
-U raspravama o javnozdravstvenim problemima, osobito u anarhističkim krugovima, nerijetko se čuje tvrdnja da će meso iz laboratorija uskoro znatno umanjiti problem superbakterija. Moja hipoteza je da određene krive predodžbe o bakteriologiji i današnjoj agronomiji dovode ljude na to da to misle, i provjerit ću tu svoju hipotezu ovom anketom. Molim Vas da odgovorite ili na hrvatskom jeziku ili na engleskom jeziku.
+<header>In the debates about public health, especially in anarchist cirlces, you often hear the claim that lab-grown meat will soon mitigate the problem of superbacteria. My hypothesis is that certain misconceptions about bacteriology and modern agriculture lead people to think that, and I will test that hypothesis with this survey.<br/>
+U raspravama o javnozdravstvenim problemima, osobito u anarhističkim krugovima, nerijetko se čuje tvrdnja da će meso iz laboratorija uskoro znatno umanjiti problem superbakterija. Moja hipoteza je da određene krive predodžbe o bakteriologiji i današnjoj agronomiji dovode ljude na to da to misle, i provjerit ću tu svoju hipotezu ovom anketom.
 <?php if ($_SERVER['REQUEST_METHOD'] === 'POST'): ?>
 <br/>
 <strong>Ovo su očekivani odgovori./Those are the expected answers.</strong>
