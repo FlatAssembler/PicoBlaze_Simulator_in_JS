@@ -547,8 +547,26 @@ During my youth that's wasted on the young?<br/>
 Now I am taking psychiatric medication,<br/>
 and alcohol and drugs would only give me bad sensation.
 	</blockquote>
-	I hope you find it funny.
-In case it's not obvious, it's referring to the fact that Boomers in general seem to encourage almost every single kid to go study engineering, and they take absolutely no responsibility when young people end up in psychiatric ward because of stress before they even graduate. They also tell kids to study as much as they can and that they will have fun later in life, and they take no responsibility when you cannot have fun later in life because alcohol and drugs would badly interact with your psychiatric medication. Boomers also encourage us to learn difficult skills such as driving or coding telling us those skills are essential for modern life, and they take zero responsibility when AI turns out to be making those skills largely obsolete. And Boomers discourage young people from being interested in social sciences, even as a hobby, because... I wish I could understand why. Do the Boomers expect the solution to the starving children in Africa to come from technical or natural sciences? I expect it to come from social sciences.
+	I hope you find it funny. In case it's not obvious, it's referring to the
+      fact that Boomers in general seem to encourage almost every single kid to
+      go study engineering, and they take absolutely no responsibility when
+      young people end up in psychiatric ward because of stress before they even
+      graduate. They also tell kids to study as much as they can and that they
+      will have fun later in life, and they take no responsibility when you
+      cannot have fun later in life because alcohol and drugs would badly
+      interact with your psychiatric medication. Boomers also encourage us to
+      learn difficult skills such as driving or coding telling us those skills
+      are essential for modern life, and they take zero responsibility when AI
+      turns out to be making those skills largely obsolete. I am also not
+      convinced that the mantra &quot;<i lang="la"
+        >Quot linguas calles, tot homines vales.</i
+      >&quot; is anything close to the truth in the AI world. Speaking foreign
+      languages is certainly not <b>as</b> important to us <b>as</b> it was to
+      the Boomers. And Boomers discourage young people from being interested in
+      social sciences, even as a hobby, because... I wish I could understand
+      why. Do the Boomers expect the solution to the starving children in Africa
+      to come from technical or natural sciences? I expect it to come from
+      social sciences.
 <section id="references_used_to_make_this">
 <h2>References</h2>
 <ul>
