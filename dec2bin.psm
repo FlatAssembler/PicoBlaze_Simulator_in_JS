@@ -81,79 +81,70 @@ CONSTANT U_RX_F, 00100000'b
 
 ;The following code will not
 ;assemble in PicoBlaze_Simulator_in_JS
-;version older than <a href="https://github.com/FlatAssembler/PicoBlaze_Simulator_in_JS/releases/tag/v2.8">v2.8</a>.
+;version older than <a href="https://github.com/FlatAssembler/PicoBlaze_Simulator_in_JS/releases/tag/v6.9.0">v6.9.0</a>.
 if PicoBlaze_Simulator_in_JS
-display "Before starting this "
-display "program, enter decimal "
-display "integers separated by "
-display "new-line characters in "
-display "the text-area above, and "
-display "also insert a new-line "
-display "character after the last "
-display "number. "
-display a ;A new-line character, see
-          ;<a href="#newline_character">below</a> for more details.
-display "The numbers must be "
-display "smaller than 256. "
-display a
-display "It is recommended that, "
-display "before starting this "
-display "program, you uncheck the "
-display "checkbox for updating "
-display "the tables with "
-display "registers and flags on "
-display "every step. "
-display a
-display "That way, "
-display "this program will run "
-display "significantly faster in "
-display "all browsers except for "
-display "WebPositive. "
-display a
-display "Namely, in "
-display "the current version of "
-display "this simulator, in most "
-display "browsers, updating the "
-display "tables with registers "
-display "and flags causes "
-display "layout thrashing. "
-display a
-display "The authors think that, "
-display "in some future version "
-display "of this simulator, that "
-display "problem will be solved "
-display "using advanced CSS (by "
-display "properly setting up the "
-display "'contain' property on "
-display "various elements), but, "
-display "for the time being, "
-display "there is a checkbox to "
-display "reduce layout thrashing. "
-display a
-endif
-
-;The following code is a no-operation
-;in the current version of
-;<a href="https://github.com/FlatAssembler/PicoBlaze_Simulator_for_Android">PicoBlaze Simulator for Android</a>,
-;but I hope it will be useful in some
-;future version (when that program is
-;finished by somebody who knows Java
-;and Android well).
-if PicoBlaze_Simulator_for_Android
-display "After starting this "
-display "program, type decimal "
-display "integers here and "
-display "press Enter after "
-display "each. Right after "
-display "you press Enter, "
-display "this program will "
-display "convert the decimal "
-display "integer you just entered "
-display "to binary."
-display a
-display "The numbers must be "
-display "smaller than 256."
-display a
+	display "Before starting this "
+	display "program, enter decimal "
+	display "integers separated by "
+	display "new-line characters in "
+	display "the text-area above, and "
+	display "also insert a new-line "
+	display "character after the last "
+	display "number. "
+	display a ;A new-line character, see
+		  ;<a href="#newline_character">below</a> for more details.
+	display "The numbers must be "
+	display "smaller than 256. "
+	display a
+	display "It is recommended that, "
+	display "before starting this "
+	display "program, you uncheck the "
+	display "checkbox for updating "
+	display "the tables with "
+	display "registers and flags on "
+	display "every step. "
+	display a
+	display "That way, "
+	display "this program will run "
+	display "significantly faster in "
+	display "all browsers except for "
+	display "WebPositive. "
+	display a
+	display "Namely, in "
+	display "the current version of "
+	display "this simulator, in most "
+	display "browsers, updating the "
+	display "tables with registers "
+	display "and flags causes "
+	display "layout thrashing. "
+	display a
+	display "The authors think that, "
+	display "in some future version "
+	display "of this simulator, that "
+	display "problem will be solved "
+	display "using advanced CSS (by "
+	display "properly setting up the "
+	display "'contain' property on "
+	display "various elements), but, "
+	display "for the time being, "
+	display "there is a checkbox to "
+	display "reduce layout thrashing. "
+	display a
+elseif PicoBlaze_Simulator_for_Android
+	display "After starting this "
+	display "program, type decimal "
+	display "integers here and "
+	display "press Enter after "
+	display "each. Right after "
+	display "you press Enter, "
+	display "this program will "
+	display "convert the decimal "
+	display "integer you just entered "
+	display "to binary."
+	display a
+	display "The numbers must be "
+	display "smaller than 256."
+	display a
 endif
 
 
@@ -390,3 +381,6 @@ RETURN
 ;and the variable names are in Croatian,
 ;but I didn't know English well back
 ;then.
+
+;I've also written an equivalent
+;<a href="https://flatassembler.github.io/gray.html">program in WebAssembly</a>.
