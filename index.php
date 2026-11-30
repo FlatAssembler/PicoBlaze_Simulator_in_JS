@@ -245,7 +245,9 @@ if (!$is_already_printed) {
         >, the database used for uploading PicoBlaze assembly programs no longer
 	works.</del>
 	Now that this web-app is hosted on Microsoft Azure, the database should
-	work once again. No promises, though.
+	work once again. No promises, though. The database sever on Azure I've
+	chosen is optimized for cost under low load, rather than reliability
+	of any kind.
         <div id="deleteTheProgram">
           <label for="input_password" id="label_for_input_password"
             >If you want to delete the current program from the database, enter
