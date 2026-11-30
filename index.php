@@ -58,6 +58,7 @@ if (isset($_POST['username'])) {
       name="google-site-verification"
       content="cEp7FjaegdmPjHnl3hPolTiO93p3-iHTwrAKsIULOC8"
     />
+    <meta name="msvalidate.01" content="A98D885423567701CAFFC2B93A91652A" />
     <link rel="stylesheet" href="styles.css" />
     <script id="objectAssignPolyfill"></script>
     <script id="symbolPolyfill"></script>
