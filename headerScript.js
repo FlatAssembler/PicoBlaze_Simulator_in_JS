@@ -691,6 +691,14 @@ Displaying registers and flags on every step is useful for debugging, but it slo
   document.getElementById("downloadHex").onclick = downloadHex;
   document.getElementById("input_02").disabled =
       document.getElementById("input_03").disabled = is_UART_enabled;
+
+	//Unfortunately, Safari does not underline abbrs in table with a dotted line by default, so we need to make sure the abbrs in it are actually visible.
+  const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent); // https://stackoverflow.com/a/23522755/8902065
+  if (isSafari) {
+  	const abbrsInTable = document.querySelectorAll("th > abbr");
+	for (const abbr of abbrsInTable)
+	  abbr.style.textDecoration = "underline";
+  }
 }
 function downloadHex() {
   if (!hasTheCodeBeenAssembled) {
