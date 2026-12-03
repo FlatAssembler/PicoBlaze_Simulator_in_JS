@@ -850,3 +850,9 @@ blockquote {
   box-shadow: -5px 3px 3px 2px yellow;
   padding: 2px;
 }
+
+video {
+	width: 100%;
+	margin-top: 10px;
+	margin-bottom: 10px;
+}
