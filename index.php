@@ -482,6 +482,7 @@ if (!$is_already_printed) {
       You can see an explanation of what those terms (tokenizer, parser...) mean in <a href="https://youtu.be/hlw72oFlKZA">this video which is in the Latin language</a> (in case you cannot open it, try downloading <a href="https://flatassembler.github.io/compiler-theory-latin.mp4">this MP4 file</a> and opening it in VLC or something similar). That video went relatively popular on YouTube for some reason, so I guess you might like it as well. I have also made <a href="https://youtu.be/qTljLOq5vcY?si=tPTIm8VXHkcqKpJ2">a YouTube video in Croatian in which I mend some errors I've found in my video a year later</a>.<br/>
 <video controls poster="seminar/thumbnail-for-the-latin-video.png">
 <source src="seminar/compiler-theory-latin.mp4" type="video/mp4">
+	  <source src="seminar/compiler-theory-latin.webm" type="video/webm" />
 This browser does not support the <code>video</code> tag.
 </video>
 <br/>
