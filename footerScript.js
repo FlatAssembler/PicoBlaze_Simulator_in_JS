@@ -306,7 +306,7 @@ fetch(URL_of_JSON_with_examples)
                                           ? "style=\"font-size:12px;\""
                                           : ""}>
       <img
-        src="${URL_of_JSON_with_examples ? example.image : 
+        src="${URL_prefix_of_the_examples ? example.image : 
 	example.image.replace("flatassembler.github.io/PicoBlaze",
 			      "picoblaze-simulator-f0bjd5apf8bwcrdd.switzerlandnorth-01.azurewebsites.net")}"
         alt="${example.image_alt}"
