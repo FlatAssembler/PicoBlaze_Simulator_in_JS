@@ -248,8 +248,17 @@ for (let i = 0; i < 8; i++) {
   button.setAttribute("y", 25 + 30 - 15);
   button.id = "switch" + i;
   button.setAttribute("data-buttonValue", 1 << (7 - i));
-  button.onclick = onSwitchPressed;
   LEDs.appendChild(button);
+  let switchHitArea = document.createElementNS(svgNS, "rect");
+  switchHitArea.setAttribute("fill", "transparent");
+  switchHitArea.setAttribute("width", 35);
+  switchHitArea.setAttribute("height", 30);
+  switchHitArea.setAttribute("x", 8 + i * 50);
+  switchHitArea.setAttribute("y", 25);
+  switchHitArea.setAttribute("data-buttonValue", 1 << (7 - i));
+  switchHitArea.setAttribute("data-switchIndex", i);
+  switchHitArea.onclick = onSwitchPressed;
+  LEDs.appendChild(switchHitArea);
 }
 document.getElementById("graphicalResults").appendChild(LEDs);
 function onSwitchPressed(event) {
@@ -259,10 +268,12 @@ function onSwitchPressed(event) {
   // https://discord.com/channels/530598289813536771/847014270922391563/1434254492014219315
   const isValid =
       valueOfTheFirstInput & event.target.getAttribute("data-buttonValue");
+  const button = document.getElementById(
+      "switch" + event.target.getAttribute("data-switchIndex"));
   if (isValid)
-    event.target.setAttribute("y", 25);
+    button.setAttribute("y", 25);
   else
-    event.target.setAttribute("y", 25 + 30 - 15);
+    button.setAttribute("y", 25 + 30 - 15);
   document.getElementById("input_00").value =
       formatAsByte(valueOfTheFirstInput);
 }
