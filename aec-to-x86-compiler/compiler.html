@@ -267,14 +267,23 @@
       >):<br />
       <div id="LISP" style="font-family: monospace; font-size: 1.5em"></div>
       <br />
-      Compiled (to x86 assembly<del
-        >, apparently
-        <a href="https://www.vogons.org/viewtopic.php?f=31&t=74881"
-          >runnable only on Pentium Pro and newer processors</a
-        ></del
-      >, Intel Syntax):<br />
+      Compiled (to x86 assembly, compatible with i486, Intel Syntax):<br />
       <div id="assembly"></div>
-      <br />
+      <button
+        style="
+          background-color: lightgreen;
+          text-transform: uppercase;
+          padding: 5px;
+          border-radius: 5px;
+        "
+        onclick="downloadAJAX()"
+      >
+        <img
+          src="https://icons.getbootstrap.com/assets/icons/download.svg"
+          style="margin-right: 5px"
+        />Download assembly
+      </button>
+      <br /><br />
       Interpreter output:
       <span id="interpreter" style="font-family: &quot;Courier New&quot;"
         >null</span
@@ -305,13 +314,16 @@
       >
       <!-- Morao sam koristiti try/catch ovdje jer Android Stock Browser inace nije hvatao neki exception koji je bacao. -->
       (although it works in Internet Explorer 6, it doesn't work in some later
-      browsers). In case that doesn't work (for instance, I got a
-      cross-scripting attack), you can download an example testing project
+      browsers, due to relying on the JavaScript
+      <code>innerText</code> directive). In case that doesn't work (for
+      instance, I got a cross-scripting attack), you can download an example
+      testing project
       <a href="https://flatassembler.github.io/test.ASM">here</a> (comments are
       in Croatian). The assembly code you will download assumes the 32-bit
-      Microsoft Visual C Runtime Library is available on your computer, which I
-      think is a safe assumption these days. If you want to have a command-line
-      app with the same functionality and some more (<i
+      Microsoft Visual C Runtime Library (<code>msvcrt.dll</code>) is available
+      on your computer, which I think is a safe assumption these days. If you
+      want to have a command-line app with the same functionality and some more
+      (<i
         >if-else, while-loops, arrays,
         <del
           >the support for the assembly language compilers that don't support
