@@ -109,6 +109,7 @@ if (isset($_POST['username'])) {
 <li><a href="#powerbi_screenshot">The screenshot of the database</a></li>
         <li><a href="#references_used_to_make_this">References</a></li>
 <li><a href="pacman.php">PacMan in JavaScript</a></li>
+	<li><a href="aec-to-x86-compiler/compiler.html">Arithmetic Expression Compiler</a></li>
 </ul>
       <p id="instructionOnScrollingToTop">To quickly return to top, press <a href="#scrollToTop">the shift icon (<img src="https://icons.getbootstrap.com/assets/icons/shift.svg">) in the bottom-right corner</a>.</p>
 </nav>
@@ -281,7 +282,7 @@ if (!$is_already_printed) {
           please think of others (and learn about senseless laws and red flags
           that apply to you).<br />
           My
-          <a href="https://flatassembler.github.io/compiler.html"
+          <a href="aec-to-x86-compiler/compiler.html"
             >web-app that converts arithmetic expressions to x86 assembly</a
           >
           can run in ancient browsers, in case you want to try it.<br />
