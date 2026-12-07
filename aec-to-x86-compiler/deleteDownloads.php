@@ -10,6 +10,8 @@ fclose($file);
 unlink("key.txt");
 $password="";
 $json=json_decode($json);
+if (is_null($json)) 
+  exit("You did not enter a password!");
 for ($i=0; $i<count($json); $i++)
     $password=$password.chr($json[$i]^(($i%2)?($key0):($key1))); //Of course, if you are going to host AEC on your website, it would be a good idea to implement some better cyphering algorithm...
 $typable=1;
