@@ -322,8 +322,8 @@
       (although it works in Internet Explorer 6, it doesn't work in some later
       browsers, due to relying on the JavaScript
       <code>innerText</code> directive). In case that doesn't work (for
-      instance, I got a cross-scripting attack), you can download an example
-      testing project
+      instance, I got a cross-site-scripting attack), you can download an
+      example testing project
       <a href="https://flatassembler.github.io/test.ASM">here</a> (comments are
       in Croatian). The assembly code you will download assumes the 32-bit
       Microsoft Visual C Runtime Library (<code>msvcrt.dll</code>) is available
@@ -475,7 +475,19 @@
         >the compiler</a
       >
       from scratch in C++, because most experienced programmers consider it to
-      be a better language than JavaScript.<br /><br />
+      be a better language than JavaScript.
+      <ins
+        >In mid-2025, I was playing with making my compiler target WASI rather
+        than just browsers, and I accidentally discovered that by prepending
+        <code>#target WASI</code> to the beginning of the AEC program usually
+        (or perhaps always) makes the WebAssembly my compiler outputs compatible
+        with Firefox 52. I cannot really explain how that works. It's as if
+        Firefox 52 actually supports WebAssembly global variables (which
+        <code>$stack_pointer</code> is in every code my compiler outputs), but
+        that it crashes as soon as you try reading them from JavaScript.
+        However, as long as you are accessing them only from WebAssembly,
+        Firefox 52 has no problem with that.</ins
+      ><br /><br />
       UPDATE on 07/08/2020: Perhaps a lot better proof of the concept that my
       programming language can be used on the web is my implementation of the
       <a href="https://flatassembler.github.io/permutationsTest.html"
