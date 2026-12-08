@@ -33,7 +33,7 @@
 		"invoke system,_pause\n".
 		"invoke exit,0\n".
 		"\n");
-	for ($i=0; $i<count($varijable); $i++)
+	for ($i=0; $i<(is_null($varijable)?0:count($varijable)); $i++)
 		fprintf($datoteka,"_izlaz%d db".
 		" \"Enter the value of the variable '%s': \",0\n",
 		$i+1,$varijable[$i]);
