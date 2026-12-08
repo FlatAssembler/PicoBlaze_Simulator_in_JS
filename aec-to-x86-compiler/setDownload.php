@@ -2,7 +2,7 @@
 	$varijable=json_decode($_POST["varijable"]); //Of course, if you are going to host AEC on your website, you should sanitize the input here...
 	$kod=$_POST["kod"]; //...and here...
     	$ssid=$_POST["sessionID"];
-    	if (!(((string)($ssid*1))===$ssid && $ssid>-1 && $ssid<100)) //...not only here.
+    	if (!(((string)($ssid | 0))===$ssid && $ssid>-1 && $ssid<1000)) //...not only here.
         	exit("Invalid input, please access this web-page only via the web-app.");
 	$datoteka=fopen("download".$ssid.".asm","w");
     	fprintf($datoteka,

@@ -27,7 +27,7 @@ for ($i=0; $i<strlen($password); $i++)
 if ($hash!=5834 || !$typable) //Of course, at the very least, you should set the hash and the hint to correspond to some password you know.
     exit("Incorrect password! Hint: The correct password is a short description of Digital Physics.");
 $count=0;
-for ($i=0; $i<100; $i++)
+for ($i=0; $i<1000; $i++)
     if (file_exists("download".$i.".asm"))
         $count+=unlink("download".$i.".asm");
 echo "$count files deleted!";
