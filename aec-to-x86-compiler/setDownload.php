@@ -17,7 +17,7 @@
             "section '.text' code executable\n".
             "start:\n\n",
             $_SERVER['HTTP_USER_AGENT']);
-	for ($i=0; $i<count($varijable); $i++)
+	for ($i=0; $i<(is_null($varijable)?0:count($varijable)); $i++)
 		fprintf($datoteka,
 			"mov dword [esp],_izlaz%d\n".
 			"call [printf]\n".
@@ -44,7 +44,7 @@
 		"\n".
 		"section '.rdata' readable writable\n".
 		"result dd ?\n");
-	for ($i=0; $i<count($varijable); $i++)
+	for ($i=0; $i<(is_null($varijable)?0:count($varijable)); $i++)
 		fprintf($datoteka,"%s dd ?\n",$varijable[$i]);
 	fprintf($datoteka,"\n".
 		"section '.idata' data readable import\n".
