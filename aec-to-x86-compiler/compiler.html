@@ -2287,7 +2287,7 @@ $c_compiler -o aec aec.c duktape.c -lm <span class="Comment"># The linker that c
           return;
         }
         try {
-          sessionID = Math.floor(Math.random() * 1000);
+          sessionID = Math.floor(Math.random() * 1000); // Ovo je Paradoks Rođendana u akciji: povećavanje broja slotova deset puta (recimo, sa 100 na 1000) povećat će broj mogućih simultanih konekcija na back-end svega sqrt(10) što je približno 3 puta, ali će povećati memoriju koju zauzimamo na back-endu 10 puta. Nije očito kako riješiti taj problem.
           compile();
           if (alerted) return;
           document.getElementById("AJAXmessage").style.display = "inline";
