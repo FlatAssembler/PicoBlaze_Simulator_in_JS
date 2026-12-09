@@ -1475,6 +1475,11 @@ $c_compiler -o aec aec.c duktape.c -lm <span class="Comment"># The linker that c
               return ret;
             }
           }
+        for (var i = 0; i < ret.length - 1; i++)
+          if (ret[i] == "=" && ret[i + 1] == "=") {
+            ret[i] = "=";
+            ret.splice(i + 1, 1);
+          }
         return ret;
       }
       function parseArth(arth) {
