@@ -1751,7 +1751,9 @@ $c_compiler -o aec aec.c duktape.c -lm <span class="Comment"># The linker that c
               );
               return arth[0];
             }
-            arth[i].operands.push(arth[i - 1]);
+            var condition = parseArth(arth.slice(0, i));
+            if (alerted) return arth[0];
+            arth[i].operands.push(condition);
             arth[i].text = "?:";
             var j = 1;
             var c = 1;
