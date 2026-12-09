@@ -126,6 +126,10 @@ store s0, (pointer)
   });
 
   test("Bilbo puzzle assembles with named constants and registers", () => {
+    const uartOutputEl = document.createElement("pre");
+    uartOutputEl.setAttribute("id", "UART_OUTPUT");
+    document.body.appendChild(uartOutputEl);
+
     const assembly =
         fs.readFileSync(require.resolve("../bilbo.psm"), "utf8")
             .replace(/\r\n/g, "\n");
