@@ -15,7 +15,10 @@ constant digits_of_the_ordinal_number, 10
 constant bottom_of_the_stack, 16
 
 
-print_string "Searching for solutions...\n", s9, UART_TX
+print_string "Searching for solutions to the ", s9, UART_TX
+load s9, "0" + size_of_the_chessboard
+call UART_TX
+print_string "-queens puzzle...\n", s9, UART_TX
 
 ;Let's set all the digits of the ordinal number of solutions to "0"
 regbank b
