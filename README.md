@@ -42,7 +42,7 @@ Here is a sequential diagram explaining how the assembling of the assembly code 
 
 <img src="https://picoblaze-simulator.sourceforge.io/sequential-diagram.jpg" width="600" alt="The sequential diagram">
 
-You can see an explanation of what those terms (tokenizer, parser...) mean [in this video](https://flatassembler.github.io/compiler-theory-latin.mp4).
+You can see an explanation of what those terms (tokenizer, parser...) mean [in this video in a combination of Latin and Croatian](https://picoblaze-simulator-f0bjd5apf8bwcrdd.switzerlandnorth-01.azurewebsites.net/seminar/compiler-theory-latin.mp4).
 
 So, all in all, the assembler mostly uses the pipe-and-filter architecture, as you can see by the active portions of the lifelines in the sequential diagram forming a visible diagonal. Two of the most significant deviances from the pipe-and-filter architecture are the fact that <code>TreeNode</code>'s <code>interpretAsArithmeticExpression</code> method gets regularly called by both the assembler and the preprocessor and that it's the tokenizer which determines which <code>:</code> (colon) belongs to a label and which one belongs to the ternary conditional operator <code>?:</code>, when it arguably should be the parser that is determining that. And, unlike in most assemblers, the parser produces one large syntax tree (AST), rather than a table (two-dimensional array) of many small trees, like the parser does in most modern assemblers. The emulator mostly, of course, uses the repository architecture, with the exception that it determines which registers and flags have recently been changed (to color them red or green) using the <i>DOM as a state</i> technique (which is considered to be an anti-pattern in the field of front-end development).
 
