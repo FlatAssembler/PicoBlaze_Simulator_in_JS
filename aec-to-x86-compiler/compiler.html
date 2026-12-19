@@ -161,6 +161,14 @@
       .String {
         color: #003377;
       }
+      video {
+        display: block;
+        width: calc(100% - 20px);
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: 10px;
+      }
     </style>
     <!--[if IE lt 9]>
       To the programs we've left behind, fixed forever in their time... Lest we
@@ -287,8 +295,13 @@
         <img
           src="https://icons.getbootstrap.com/assets/icons/download.svg"
           style="margin-right: 5px"
-        />Download assembly
-      </button>
+        />Download assembly</button
+      ><br />
+      The button above will download a fully-prepared FlatAssembler project
+      which, when compiled, will attempt to invoke the functions from the
+      Microsoft Visual C Runtime Library (<code>msvcrt.dll</code>) in order to
+      read the values of the variables from the console (terminal) as decimal
+      numbers and print the result of the expression onto the console.
       <br /><br />
       Interpreter output:
       <span id="interpreter" style="font-family: &quot;Courier New&quot;"
@@ -426,24 +439,38 @@
         >.</i
       >) (<i
         >UPDATE: About a year later, I've written an
-        <a href="compiler_theory.zip">English-language version</a>. You can see
-        a <a href="https://youtu.be/Br6Zh3Rczig">YouTube video</a>, and, if your
+        <a href="https://flatassembler.github.io/compiler_theory.zip"
+          >English-language version</a
+        >. You can see a
+        <a href="https://youtu.be/Br6Zh3Rczig">YouTube video</a>, and, if your
         browser does not support streaming MP4 videos, you can download
-        <a href="compiler_theory.mp4">an MP4 file</a> and open it in
-        <a href="https://www.videolan.org/vlc/">VLC</a> or something like
-        that.</i
+        <a href="https://flatassembler.github.io/compiler_theory.mp4"
+          >an MP4 file</a
+        >
+        and open it in <a href="https://www.videolan.org/vlc/">VLC</a> or
+        something like that.</i
       >) (<i
         >UPDATE on 22/07/2025: In case you speak Latin better than English, you
         might be interested in
         <a href="https://youtu.be/hlw72oFlKZA">this YouTube video</a>. You also
-        have <a href="../seminar/compiler-theory-latin.mp4">an MP4 file</a>.</i
+        have
+        <a href="https://flatassembler.github.io/compiler-theory-latin.mp4"
+          >an MP4 file</a
+        >.</i
       >) (<i
         >UPDATE on 04/10/2026: I've made
         <a href="https://youtu.be/qTljLOq5vcY?si=tPTIm8VXHkcqKpJ2"
           >a YouTube video in Croatian correcting some mistakes I made in that
           video in Latin</a
         >.</i
-      >)<br /><br />
+      >)<br />
+      <video controls poster="../seminar/thumbnail-for-the-latin-video.png">
+        <source src="../seminar/compiler-theory-latin.mp4" type="video/mp4" />
+        <source src="../seminar/compiler-theory-latin.webm" type="video/webm" />
+        This browser does not support the <code>video</code> tag.
+      </video>
+
+      <br /><br />
       UPDATE on 18/10/2018: If you have a modern browser, you can see the
       <abbr title="Abstract Syntax Tree">AST</abbr>
       diagram (tree diagram, also known as syntax tree) by clicking
