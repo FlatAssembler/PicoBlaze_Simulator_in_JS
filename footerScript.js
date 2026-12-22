@@ -245,9 +245,11 @@ for (let i = 0; i < 8; i++) {
   button.setAttribute("fill", "gray");
   button.setAttribute("data-x-coordinate", 18 + i * 50);
   button.setAttribute("d",
-	  "M 0 0 L 15 0 L 15 5 L 10 7 L 15 10 L 15 15 L 0 15 L 0 10 L 5 7 L 0 5 Z");
+	  "M 0 0 L 15 0 L 15 3 L 10 5 L 10 10 L 15 13 L 15 15 L 0 15 L 0 13 L 5 10 L 5 5 L 0 3 Z");
   button.setAttribute("transform",
 	  "translate("+ (18 + i * 50) + " " + (25 + 30 - 15) + ")");
+  button.setAttribute("stroke", "#333");
+  button.style.filter = "drop-shadow(0 6px 5px rgba(0, 0, 0, 0.35))";
   button.id = "switch" + i;
   button.setAttribute("data-buttonValue", 1 << (7 - i));
   LEDs.appendChild(button);
