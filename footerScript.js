@@ -219,8 +219,9 @@ for (let i = 0; i < 4; i++) {
 }
 document.getElementById("graphicalResults").appendChild(sevenSegmentDisplays);
 let LEDs = document.createElementNS(svgNS, "svg");
-LEDs.setAttribute("width", 400);
+LEDs.setAttribute("viewBox", "0 0 400 60");
 LEDs.setAttribute("height", 60);
+LEDs.style.width = "calc(100% - 10px)";
 LEDs.style.background = "darkGreen"; //"fill" does not work here.
 LEDs.style.marginLeft = "auto";      // No idea why this is necessary.
 LEDs.style.marginRight = "auto";
