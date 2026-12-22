@@ -858,4 +858,5 @@ video {
 }
 .sevenSegmentDisplay {
   transform: skew(-15deg, 0);
+  box-shadow: 5px 5px 1px rgba(0.25, 0.5, 0.25, 0.75);
 }
