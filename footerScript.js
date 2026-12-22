@@ -241,12 +241,13 @@ for (let i = 0; i < 8; i++) {
   switchHolder.setAttribute("y", 25);
   switchHolder.setAttribute("x", 23 + i * 50);
   LEDs.appendChild(switchHolder);
-  let button = document.createElementNS(svgNS, "rect");
+  let button = document.createElementNS(svgNS, "path");
   button.setAttribute("fill", "gray");
-  button.setAttribute("width", 15);
-  button.setAttribute("height", 15);
-  button.setAttribute("x", 18 + i * 50);
-  button.setAttribute("y", 25 + 30 - 15);
+  button.setAttribute("data-x-coordinate", 18 + i * 50);
+  button.setAttribute("d",
+	  "M 0 0 L 15 0 L 15 5 L 10 7 L 15 10 L 15 15 L 0 15 L 0 10 L 5 7 L 0 5 Z");
+  button.setAttribute("transform",
+	  "translate("+ (18 + i * 50) + " " + (25 + 30 - 15) + ")");
   button.id = "switch" + i;
   button.setAttribute("data-buttonValue", 1 << (7 - i));
   LEDs.appendChild(button);
@@ -272,9 +273,11 @@ function onSwitchPressed(event) {
   const button = document.getElementById(
       "switch" + event.target.getAttribute("data-switchIndex"));
   if (isValid)
-    button.setAttribute("y", 25);
+    button.setAttribute("transform", "translate(" + button.getAttribute("data-x-coordinate") + " " + (25)+")");
   else
-    button.setAttribute("y", 25 + 30 - 15);
+    button.setAttribute("transform",
+	    "translate(" + button.getAttribute("data-x-coordinate") + " " +
+	    (25 + 30 - 15) + ")");
   document.getElementById("input_00").value =
       formatAsByte(valueOfTheFirstInput);
 }
@@ -287,7 +290,11 @@ document.getElementById("input_00").oninput = () => {
     formatedAsBinary = "0" + formatedAsBinary;
   for (let i = 0; i < 8; i++)
     document.getElementById("switch" + i)
-        .setAttribute("y", 40 - formatedAsBinary[i] * 15);
+        .setAttribute("transform",
+		"translate(" +
+		document.getElementById("switch" + i).
+			getAttribute("data-x-coordinate")+ " " +
+		(40 - formatedAsBinary[i] * 15)+ ")");
 };
 document.getElementById("UART_enable_button").onclick = () => {
   is_UART_enabled = !is_UART_enabled;
