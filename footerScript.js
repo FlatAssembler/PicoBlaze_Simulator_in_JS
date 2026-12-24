@@ -227,6 +227,25 @@ LEDs.style.background = "darkGreen"; //"fill" does not work here.
 LEDs.style.marginLeft = "auto";      // No idea why this is necessary.
 LEDs.style.marginRight = "auto";
 LEDs.style.display = "block";
+let switchGradient = document.createElementNS(svgNS, "linearGradient");
+switchGradient.id = "switchGradient";
+switchGradient.setAttribute("x1", "0%");
+switchGradient.setAttribute("y1", "0%");
+switchGradient.setAttribute("x2", "100%");
+switchGradient.setAttribute("y2", "100%");
+for (const [offset, color] of [
+       ["0%", "#f8f8f8"],
+       ["25%", "#d0d0d0"],
+       ["100%", "#555555"],
+     ]) {
+  let stop = document.createElementNS(svgNS, "stop");
+  stop.setAttribute("offset", offset);
+  stop.setAttribute("stop-color", color);
+  switchGradient.appendChild(stop);
+}
+let definitions = document.createElementNS(svgNS, "defs");
+definitions.appendChild(switchGradient);
+LEDs.appendChild(definitions);
 for (let i = 0; i < 8; i++) {
   let LED = document.createElementNS(svgNS, "circle");
   LED.setAttribute("fill", "#333333");
@@ -243,7 +262,7 @@ for (let i = 0; i < 8; i++) {
   switchHolder.setAttribute("x", 23 + i * 50);
   LEDs.appendChild(switchHolder);
   let button = document.createElementNS(svgNS, "path");
-  button.setAttribute("fill", "gray");
+  button.setAttribute("fill", "url(#switchGradient)");
   button.setAttribute("data-x-coordinate", 18 + i * 50);
   button.setAttribute("d",
 	  "M 0 0 L 15 0 L 15 3 L 10 5 L 10 10 L 15 13 L 15 15 L 0 15 L 0 13 L 5 10 L 5 5 L 0 3 Z");
