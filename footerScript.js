@@ -262,7 +262,11 @@ for (let i = 0; i < 8; i++) {
   switchHolder.setAttribute("x", 23 + i * 50);
   LEDs.appendChild(switchHolder);
   let button = document.createElementNS(svgNS, "path");
-  button.setAttribute("fill", "url(#switchGradient)");
+  button.setAttribute("fill", (/WebPositive/.test(navigator.userAgent))?
+	  "gray": // I guess it looks better in WebPositive to fill it with
+	          // gray than to fill it with black like WebPositive does
+	          // because it does not support SVG gradients.
+	  "url(#switchGradient)");
   button.setAttribute("data-x-coordinate", 18 + i * 50);
   button.setAttribute("d",
 	  "M 0 0 L 15 0 L 15 3 L 10 5 L 10 10 L 15 13 L 15 15 L 0 15 L 0 13 L 5 10 L 5 5 L 0 3 Z");
