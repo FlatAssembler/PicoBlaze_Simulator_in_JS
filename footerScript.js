@@ -286,6 +286,19 @@ for (let i = 0; i < 8; i++) {
   switchHitArea.setAttribute("data-buttonValue", 1 << (7 - i));
   switchHitArea.setAttribute("data-switchIndex", i);
   switchHitArea.onclick = onSwitchPressed;
+  if (!/Mobile/i.test(navigator.userAgent)) {
+  switchHitArea.onmouseenter = function() {
+  	const button = document.getElementById("switch"+this.getAttribute("data-switchIndex"));
+	  button.setAttribute("fill","#753");
+          button.style.filter = "drop-shadow(4px 6px 5px rgba(0, 0, 0, 1.0))"
+  };
+  switchHitArea.onmouseleave = function() {
+  	const button = document.getElementById("switch"+this.getAttribute("data-switchIndex"));
+	  button.setAttribute("fill", (/WebPositive/.test(navigator.userAgent)) ?
+		"gray" : "url(#switchGradient)");
+	  button.style.filter = "drop-shadow(4px 6px 2px rgba(0, 0, 0, 0.5))";
+  }
+  }
   LEDs.appendChild(switchHitArea);
 }
 document.getElementById("graphicalResults").appendChild(LEDs);
