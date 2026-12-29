@@ -2066,20 +2066,21 @@ $c_compiler -o aec aec.c duktape.c -lm <span class="Comment"># The linker that c
           return;
         }
         var trinarni = vrh.toLisp().indexOf("?:") != -1;
-        draw(
-          vrh,
-          0,
-          0,
-          200 * Math.pow(trinarni ? 3 : 2, vrh.DFS() - 2),
-          0,
-          trinarni
-        );
-        /*Ova formula za razmak izmedu cvorova od istog roditelja je vjerojatno
-                 optimalno rjesenje za izraze gdje je AST potpuno binarno stablo ili
-                 blizu potpunog binarnog stabla, kao sto je npr. izraz:
-                 "((((5+5)+(5+5))+((5+5)+(5+5)))+(((5+5)+(5+5))+((5+5)+(5+5))))".
-                 Trebalo bi pronaci opcenitije rjesenje kada AST nije gust, ali da moze
-                 biti i dublji.*/
+        if (trinarni) {
+          draw(
+            vrh,
+            0,
+            0,
+            200 * Math.pow(3, vrh.DFS() - 2),
+            0,
+            true
+          );
+        } else {
+          var inorderNodes = [];
+          collectInorderNodes(vrh, inorderNodes);
+          drawInorder(vrh, 0, 0, inorderNodes);
+        }
+        /* Ternary ASTs retain the existing spacing layout; binary ASTs use inorder positions. */
         document.getElementById("diagram").style.width = maxX - minX + 200;
         document.getElementById("diagram").style.height = maxY + 100;
         for (
@@ -2131,6 +2132,57 @@ $c_compiler -o aec aec.c duktape.c -lm <span class="Comment"># The linker that c
           document.getElementById("node0").getAttribute("x") -
           document.getElementById("diagramSpan").clientWidth / 2 +
           75; //Namijestanje korijena stabla na sredinu ekrana.
+      }
+      var AST_NODE_HORIZONTAL_SPACING = 200;
+      function collectInorderNodes(objekt, nodes) {
+        if (objekt.operands.length == 2)
+          collectInorderNodes(objekt.operands[0], nodes);
+        nodes.push(objekt);
+        for (
+          var i = objekt.operands.length == 2 ? 1 : 0;
+          i < objekt.operands.length;
+          i++
+        )
+          collectInorderNodes(objekt.operands[i], nodes);
+      }
+      function drawInorder(objekt, y, id, inorderNodes) {
+        var x = inorderNodes.indexOf(objekt) * AST_NODE_HORIZONTAL_SPACING;
+        if (x > maxX) maxX = x;
+        if (x < minX) minX = x;
+        if (y > maxY) maxY = y;
+        var svgNS = document.getElementById("diagram").namespaceURI;
+        var pravokutnik = document.createElementNS(svgNS, "rect");
+        pravokutnik.setAttribute("x", x);
+        pravokutnik.setAttribute("y", y);
+        pravokutnik.setAttribute("width", 150);
+        pravokutnik.setAttribute("height", 50);
+        pravokutnik.style.fill = "#FFCCCC";
+        pravokutnik.setAttribute("id", "node" + id);
+        if (objekt.DFS() == 1) pravokutnik.style.fill = "#CCFFCC";
+        if (objekt.operands.length == 1) pravokutnik.style.fill = "#CCCCFF";
+        document.getElementById("diagram").appendChild(pravokutnik);
+        var tekst = document.createElementNS(svgNS, "text");
+        tekst.appendChild(document.createTextNode(objekt.text));
+        tekst.setAttribute("x", x + 75 - objekt.text.length * 4);
+        tekst.setAttribute("y", y + 20);
+        tekst.style.fill = "black";
+        tekst.setAttribute("font-family", "monospace");
+        tekst.setAttribute("font-size", 14);
+        document.getElementById("diagram").appendChild(tekst);
+        for (var i = 0; i < objekt.operands.length; i++) {
+          var child = objekt.operands[i];
+          var childX =
+            inorderNodes.indexOf(child) * AST_NODE_HORIZONTAL_SPACING;
+          drawInorder(child, y + 100, id + 1, inorderNodes);
+          var crta = document.createElementNS(svgNS, "line");
+          crta.setAttribute("x1", x + 75);
+          crta.setAttribute("y1", y + 50);
+          crta.setAttribute("x2", childX + 75);
+          crta.setAttribute("y2", y + 100);
+          crta.setAttribute("stroke-width", 2);
+          crta.setAttribute("stroke", "black");
+          document.getElementById("diagram").appendChild(crta);
+        }
       }
       function draw(objekt, x, y, razmak, id, imaLiTrinarnog) {
         if (x > maxX) maxX = x;
