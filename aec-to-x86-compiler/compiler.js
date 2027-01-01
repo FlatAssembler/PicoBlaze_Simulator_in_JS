@@ -2238,3 +2238,8 @@ if (typeof document != "undefined" && !document.getElementsByClassName)
         ret.push(niz[i]);
     return ret;
   };
+
+if (typeof Bun == "object") {
+	module.exports.tokenizeArth = tokenizeArth;
+	module.exports.parseArth = parseArth;
+}
