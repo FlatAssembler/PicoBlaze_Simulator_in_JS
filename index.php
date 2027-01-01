@@ -564,7 +564,7 @@ and alcohol and drugs would only give me bad sensation.
       graduate. They also tell kids to study as much as they can and that they
       will have fun later in life, and they take no responsibility when you
       cannot have fun later in life because alcohol and drugs would badly
-      interact with your psychiatric medication. Boomers also encourage us to
+      interact with your psychiatric medication (in my case, the antipsychotic Risperidone). Boomers also encourage us to
       learn difficult skills such as driving or coding telling us those skills
       are essential for modern life, and they take zero responsibility when AI
       turns out to be making those skills largely obsolete. I am also not
