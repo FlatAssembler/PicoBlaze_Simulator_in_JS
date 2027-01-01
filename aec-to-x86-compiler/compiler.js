@@ -225,6 +225,7 @@ if (typeof window == "undefined") {
   eval("var alert=function(x){throw String(x);};"); //Ironicno, ali izgleda da je ovo nacin ispisivanja stringa na konzolu koji podrzava najvise JavaScript iterpretera (iako tome to uopce nije namijenjeno).
   eval("var prompt=function(x){return null;};"); //Imate bolju ideju? Stvarno neobicno da JavaScript nema standardnu funkciju za ulaz sa standardnog ulaza, ali ima za ulaz sa prompt-boxa ako je pokrenut u GUI-u.
 }
+var getIEEE754;
 if (typeof ArrayBuffer != "undefined" && typeof Float32Array != "undefined") {
   //Moderni JavaScript interpreteri (koji podrzavaju naredbe "ArrayBuffer" i "Float32Array") mogu relativno jednostavno pretvarati decimalne brojeve u IEEE754 zapis.
   getIEEE754 = function (decimalNumber) {
