@@ -1,0 +1,153 @@
+#noScriptBackGround {
+  display: table;
+  z-index: 100;
+  position: fixed;
+  left: 0px;
+  top: 0px;
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+  filter: alpha(opacity=90);
+  opacity: 0.9;
+  text-align: center;
+}
+#noScriptText {
+  color: white;
+  font-size: 22px;
+  display: table-cell;
+  text-align: center;
+  width: 100%;
+  vertical-align: middle;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+.gornjaDesnaTipka {
+  height: 20px;
+  width: 15px;
+  font-size: 15px;
+  font-weight: bold;
+  top: 8px;
+  cursor: pointer;
+  text-align: center;
+  border-style: groove;
+  border-width: 3px;
+  color: #aaaaaa;
+  font-family: Courier;
+  background: #777777;
+  position: absolute;
+}
+#zatvori {
+  background-color: #ffaaaa;
+  color: #777777;
+}
+#titleBar {
+  position: absolute;
+  top: 8px;
+  margin: 0px;
+  left: 8px;
+  height: 20px;
+  background: #0077aa;
+  background: linear-gradient(to right, #0077aa, #00aaff);
+  color: white;
+  font-family: Arial;
+  font-size: 12px;
+  line-height: 20px;
+  padding-left: 20px;
+  padding-right: 5px;
+  font-weight: bold;
+  border-style: groove;
+  border-width: 3px;
+  cursor: move;
+  border-bottom-style: none;
+}
+#content {
+  position: absolute;
+  top: 28px;
+  left: 8px;
+  border-style: groove;
+  padding: 5px;
+  overflow: scroll;
+  background: #ffffdd;
+  border-width: 3px;
+}
+nav {
+  display: none;
+  position: absolute;
+  z-index: 100;
+  width: 250px;
+  background: white;
+  border-style: solid none none none;
+  border-width: 2px;
+  overflow: hidden;
+}
+#assembly {
+  font-family: monospace;
+  font-size: 1.5em;
+  background-color: #eeeeee;
+  width: 100%;
+  overflow: scroll;
+  max-height: 85%;
+  white-space: nowrap;
+}
+#diagramSpan {
+  display: none;
+  width: 100%;
+  height: 300px;
+  overflow: scroll;
+  background: white;
+}
+#ikona {
+  text-align: center;
+  display: none;
+  position: absolute;
+  color: white;
+  font-family: Arial;
+  font-size: 10px;
+}
+#favicon {
+  width: 15px;
+  height: 15px;
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  cursor: pointer;
+}
+.LineNumber {
+  color: #772200;
+  font-weight: normal;
+}
+.Type {
+  color: #775500;
+  font-weight: bold;
+}
+.Keyword {
+  color: #770000;
+  font-weight: bold;
+}
+.Comment {
+  color: #004444;
+  font-weight: bold;
+}
+.Parenthesis {
+  color: #333322;
+  font-weight: bold;
+}
+.Operator {
+  color: #770077;
+  font-weight: bold;
+}
+.Constant {
+  color: #006600;
+  font-weight: bold;
+}
+.String {
+  color: #003377;
+}
+video {
+  display: block;
+  width: calc(100% - 20px);
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 10px;
+}
