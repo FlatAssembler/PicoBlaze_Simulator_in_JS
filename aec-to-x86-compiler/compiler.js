@@ -219,8 +219,8 @@ var syntax = "fasm";
 var verboseMode = false;
 var varijable = new Object(); //Globalni objekt pomocu kojeg ce komunicirati strukture koje konstruira "Token", u C++-u bi to bio std::map<std::string,float>.
 var alerted; //Prikazuje se samo jedna greska u svakom pokusaju interpretiranja ili compiliranja.
-var highlight = typeof window != "undefined"; //Hocemo li sintaksno bojati Assembler (jer pokusaj da se to radi u Nashornu ili Rhinu, koji se pokrecu iz komandne linije, samo pravi probleme)?
-if (typeof window == "undefined") {
+var highlight = typeof window != "undefined" && typeof Bun == "undefined"; //Hocemo li sintaksno bojati Assembler (jer pokusaj da se to radi u Nashornu ili Rhinu, koji se pokrecu iz komandne linije, samo pravi probleme)?
+if (typeof window == "undefined" || typeof Bun != "undefined") {
   //Nashorn, Rhino, Duktape i slicni JavaScript interpreteri...
   eval("var alert=function(x){throw String(x);};"); //Ironicno, ali izgleda da je ovo nacin ispisivanja stringa na konzolu koji podrzava najvise JavaScript iterpretera (iako tome to uopce nije namijenjeno).
   eval("var prompt=function(x){return null;};"); //Imate bolju ideju? Stvarno neobicno da JavaScript nema standardnu funkciju za ulaz sa standardnog ulaza, ali ima za ulaz sa prompt-boxa ako je pokrenut u GUI-u.
@@ -378,7 +378,7 @@ function Token(tmp) {
       return 0 / 0;
     }
     if (varijable[this.text] == null)
-      if (typeof window != "undefined")
+      if (typeof window != "undefined" && typeof Bun != "undefined")
         /*U Duktapeu (JavaScript engineu
                                                            napisanom u cijelosti u C99,
                                                            ima znatno manje sposobnosti
@@ -670,7 +670,7 @@ function Token(tmp) {
       this.text.charAt(this.text.length - 1) == "(" ||
       this.text.charAt(this.text.length - 1) == "["
     ) {
-      if (typeof window != "undefined") {
+      if (typeof window != "undefined" && typeof Bun != "undefined") {
         alerted = 1;
         alert(
           "Compiler error: Unrecognized function name '" +
@@ -1774,7 +1774,7 @@ function downloadAJAX() {
     document.getElementById("AJAXmessage").style.display = "none";
   }
 }
-if (typeof window != "undefined")
+if (typeof window != "undefined" && typeof Bun == "undefined")
   window.onresize = function () {
     //Ako se JavaScript pokrene u pregledniku, a ne, recimo, u Nashornu ili Rhinu.
     var ie6 = false; //Internet Explorer 6 i drugi slicni preglednici (s CSS Box-Model-Bugom).
@@ -2039,7 +2039,7 @@ if (typeof window != "undefined")
       document.getElementById("content").onclick = function () {}; //Jer Android Stock Browser inace ne reagira na "Show Menu".
     };
   };
-if (typeof window != "undefined") onresize();
+if (typeof window != "undefined" && typeof Bun == "undefined") onresize();
 if (typeof navigator != "undefined" && /(M|m)obile/.test(navigator.userAgent))
   //Izbornik se nece automatski zatvoriti u Android Stock Browseru.
   document.getElementById("content").onclick = function () {
@@ -2222,7 +2222,7 @@ function destroy(e) {
     document.getElementById("opis").style.backgroundColor = "transparent"; //"Odznaci" ikonu ako korisnik klikne nesto sto njoj ne pripada.
   selected = null;
 }
-if (typeof window != "undefined") {
+if (typeof window != "undefined" && typeof Bun == "undefined") {
   //Ako je JavaScript pokrenut u pravom pregledniku, a ne iz komandne linije.
   document.onmousemove = moveElement;
   document.onmouseup = destroy;
