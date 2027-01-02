@@ -1372,9 +1372,11 @@ function interpret() {
 }
 function asm(x) {
   assembler +=
-    (typeof window != "undefined" ? "\n" : "") +
+    (typeof window != "undefined" && typeof Bun == "undefined" ? "\n" : "") +
     x +
-    (typeof window != "undefined" ? "\n<br/>" : "\n"); //Da, Nashorn i Rhino ne podrzavaju naredbu "br".
+    (typeof window != "undefined" && typeof Bun == "undefined"
+      ? "\n<br/>"
+      : "\n"); //Da, Nashorn i Rhino ne podrzavaju naredbu "br".
 }
 var maxX = 0,
   maxY = 0,
@@ -2239,7 +2241,13 @@ if (typeof document != "undefined" && !document.getElementsByClassName)
     return ret;
   };
 
+function getAssembly() {
+	return assembler;
+}
+
 if (typeof Bun == "object") {
-	module.exports.tokenizeArth = tokenizeArth;
-	module.exports.parseArth = parseArth;
+  module.exports.tokenizeArth = tokenizeArth;
+  module.exports.parseArth = parseArth;
+  module.exports.getAssembly = getAssembly;
+  module.exports.asm = asm;
 }
